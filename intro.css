@@ -1,0 +1,57 @@
+/* Intro: CLI login -> pixel fill -> wireframe-field "attention" screen -> site.
+   Only shown when <html> has .intro (set by the inline script in <head>). */
+html.intro, html.intro body { overflow: hidden; }
+
+.intro-root { position: fixed; inset: 0; z-index: 100; background: #000; color: #f4f6fb; font-family: var(--sans); }
+.intro-root[hidden] { display: none; }
+
+/* 1. CLI */
+.intro-cli { position: absolute; inset: 0; padding: clamp(20px, 6vw, 72px); font: 15px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #cfd6e4; white-space: pre-wrap; }
+.intro-cli .ok { color: #3ddc84; }
+.intro-cli .dim { color: #6b7385; }
+.intro-cli .acc { color: var(--accent); }
+.intro-cli .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: #cfd6e4; animation: intro-blink 1s steps(2) infinite; }
+@keyframes intro-blink { 50% { opacity: 0; } }
+
+/* 2. Scene */
+.intro-scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.intro-scene.on { opacity: 1; }
+.intro-scene canvas.bgc { position: absolute; inset: -4%; width: 108%; height: 108%; }
+.intro-shade { position: absolute; top: 0; bottom: 0; left: 12%; width: 50%; background: rgba(0, 0, 0, .72);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 78%, transparent); }
+.intro-ghost { position: absolute; top: 3vh; left: 50%; translate: -50% 0; /* centred; JS parallax uses transform */ font: 400 min(19vw, 230px)/1 Georgia, "Times New Roman", serif; color: rgba(255, 255, 255, .16); letter-spacing: .02em; pointer-events: none; white-space: nowrap; }
+.intro-ring { position: absolute; left: -4vw; top: 42%; width: clamp(140px, 16vw, 230px); aspect-ratio: 3 / 4; border: 3px solid rgba(255, 255, 255, .85); border-radius: 50%; }
+.intro-dots { position: absolute; left: calc(-4vw + clamp(140px, 16vw, 230px) + 24px); top: 58%; display: grid; gap: 40px; }
+.intro-dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, .7); }
+.intro-count { position: absolute; left: 20%; top: 42%; font: 300 clamp(80px, 13vw, 190px)/1 Georgia, serif; color: rgba(255, 255, 255, .07); pointer-events: none; }
+
+.intro-panel-wrap { position: absolute; left: 50%; top: 52%; transform: translate(-60%, -50%); perspective: 900px; width: min(520px, 86vw); }
+.intro-panel { transform-style: preserve-3d; transition: transform .25s ease-out; }
+.intro-title { text-align: center; font-weight: 500; font-size: clamp(30px, 4.6vw, 56px); letter-spacing: .32em; margin: 0 0 22px .32em; }
+.intro-box { position: relative; border: 2px solid rgba(255, 255, 255, .9); padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 44px) clamp(22px, 3.5vw, 36px); text-align: center; background: rgba(0, 0, 0, .35); }
+.intro-box::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(255, 255, 255, .14); pointer-events: none; }
+.intro-box p { font-weight: 600; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.45; color: #f4f6fb; }
+.intro-box .rec { margin: 24px 0 14px; }
+.intro-box .big { font-weight: 800; font-size: clamp(20px, 2.6vw, 30px); letter-spacing: .01em; }
+.intro-info { display: inline-grid; place-items: center; width: 34px; height: 34px; margin: 14px 0 26px; border: 2px solid #f4f6fb; border-radius: 6px; color: #f5c518; font: 800 20px/1 Georgia, serif; }
+.intro-confirm { display: block; width: 82%; margin: 0 auto; padding: 16px 10px; background: transparent; color: #fff; border: 2px solid #fff; font: 500 clamp(18px, 2.4vw, 28px)/1 var(--sans); letter-spacing: .3em; text-indent: .3em; cursor: pointer; transition: background .15s, color .15s; }
+.intro-confirm:hover, .intro-confirm:focus-visible { background: #fff; color: #000; outline: none; }
+.intro-confirm:focus-visible { box-shadow: 0 0 0 4px rgba(245, 197, 24, .85); }
+
+.intro-skip { position: absolute; right: 18px; bottom: 16px; z-index: 3; background: none; border: 1px solid rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .75); font: 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; padding: 8px 12px; cursor: pointer; }
+.intro-skip:hover, .intro-skip:focus-visible { color: #fff; border-color: #fff; outline: none; }
+
+/* 3. Pixel transition */
+.intro-pixels { position: fixed; inset: 0; z-index: 101; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+
+@media (max-width: 700px) {
+  .intro-panel-wrap { transform: translate(-50%, -50%); }
+  .intro-shade { left: 0; width: 100%; }
+  .intro-ring, .intro-dots, .intro-count { display: none; }
+}
+
+/* Black cover until intro.js builds the overlay (avoids a flash of the page underneath). */
+html.intro body::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #000; }
+
+/* Keep Safari's toolbar tint black while the intro plays (the page body is grass green). */
+html.intro body { background: #000; }

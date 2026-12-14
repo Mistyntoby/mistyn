@@ -13,166 +13,199 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f4f6fb'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='800' font-size='12' text-anchor='middle' fill='%23080a0f'%3ENF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Non-blocking: the page renders in the system font if Google Fonts is slow or unreachable. -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="intro.css?v=5" />
+  <link rel="stylesheet" href="motion.css?v=5" />
+  <script>
+    /* Intro plays once per session (or with ?intro); a 3 s fallback keeps the page usable if intro.js fails. */
+    (function () {
+      try {
+        var forced = /[?&]intro\b/.test(location.search);
+        var seen = sessionStorage.getItem('nf-intro-seen');
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (forced || (!seen && !reduced)) {
+          document.documentElement.classList.add('intro');
+          setTimeout(function () { if (!window.__nfIntro) document.documentElement.classList.remove('intro'); }, 3000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="intro.js?v=5" defer></script>
+  <script src="motion.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="brand"><span class="badge">NF</span><span>Nicholas Fernandez</span></a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#awards">Awards</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <canvas class="world" aria-hidden="true"></canvas>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero container">
-      <div class="hero-text">
-        <p class="eyebrow">Student builder in Florida</p>
-        <h1>Turning wild ideas into <span class="accent">things that work.</span></h1>
-        <p class="lead">I'm Nicholas, a student builder who makes desktop apps, AI tools and hardware, from the first sketch to a working demo.</p>
-        <div class="cta-row">
-          <a href="#projects" class="btn btn-primary">See my projects</a>
-          <a href="#contact" class="btn btn-ghost">Say hello</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="ring"></div>
-        <div class="hero-card">
-          <picture>
-            <img src="images/morphix/title.jpg" alt="Morphix title card over the 3D printer: say it, see it, print it. Built with Gemini, Meshy and Claude" width="1500" height="1200" />
-          </picture>
-        </div>
-        <div class="float-badge">
-          <span class="trophy" aria-hidden="true">🏆</span>
-          <div><strong>1st Place</strong><small>SharkByte 2026, Morphix</small></div>
-        </div>
-      </div>
-    </section>
+  <!-- Peripheral rails: section links stretched in perspective at the edges of the screen -->
+  <nav class="rail rail-left" aria-label="Sections">
+    <a href="#top" data-sec="top">Start</a>
+    <a href="#projects" data-sec="projects">Projects</a>
+    <a href="#awards" data-sec="awards">Awards</a>
+  </nav>
+  <nav class="rail rail-right" aria-label="More sections">
+    <a href="#about" data-sec="about">About</a>
+    <a href="#contact" data-sec="contact">Contact</a>
+    <a href="https://github.com/Mistyntoby" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 
-    <!-- TICKER -->
-    <section class="ticker" aria-label="What I work on">
-      <span>AI tools</span><span>Desktop apps</span><span>Hardware</span><span>Hackathons</span>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section container">
-      <div class="section-head">
-        <p class="kicker">Projects</p>
-        <h2>Stuff I've shipped.</h2>
+  <div class="screen">
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand"><span class="badge">NF</span><span class="brand-name">Nicholas Fernandez</span></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="#awards">Awards</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-img">
-            <picture>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero container">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="pip" aria-hidden="true"></span>Student builder · Florida</p>
+          <h1>I build what's <em>just outside the frame.</em></h1>
+          <p class="lead">I'm Nicholas. I make desktop apps, AI tools and hardware, from the first sketch to a working demo.</p>
+          <div class="cta-row">
+            <a href="#projects" class="btn btn-solid">See projects</a>
+            <a href="#contact" class="btn">Say hello</a>
+          </div>
+        </div>
+        <figure class="hero-visual panel">
+          <figcaption class="label">File 01 · Morphix</figcaption>
+          <img src="images/morphix/title.jpg" alt="Morphix title card over the 3D printer: say it, see it, print it. Built with Gemini, Meshy and Claude" width="1500" height="1200" />
+          <div class="award-chip panel">
+            <span class="info" aria-hidden="true">i</span>
+            <div><strong>1st Place</strong><small>SharkByte 2026</small></div>
+          </div>
+        </figure>
+        <div class="ring" aria-hidden="true"></div>
+      </section>
+
+      <!-- STRIP -->
+      <section class="strip" aria-label="What I work on">
+        <span>AI tools</span><span>Desktop apps</span><span>Hardware</span><span>Hackathons</span>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section container">
+        <header class="section-head">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <h2 class="track">Projects</h2>
+          <p class="sub">Stuff I've shipped.</p>
+        </header>
+        <div class="grid">
+          <article class="card panel">
+            <div class="card-img">
               <img src="images/morphix/screen.jpg" alt="Morphix touchscreen on the printer showing a 3D water bottle model designed by Claude, 64% prepared" loading="lazy" width="1600" height="1000" />
-            </picture>
-          </div>
-          <div class="card-body">
-            <p class="kicker">Hackathon project</p>
-            <h3>Morphix</h3>
-            <p>An AI-powered 3D printing system that turns a description into a physical object. Built at the SharkByte hackathon, where it took 1st place.</p>
-            <div class="tags"><span>Gemini</span><span>Meshy</span><span>Claude</span><span>3D Printing</span></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-img swap">
-            <picture>
-              <source srcset="images/clawd-buddy/desktop.webp" type="image/webp" />
-              <img src="images/clawd-buddy/desktop.png" alt="Clawd's terminal chat window next to Clawd typing a note" loading="lazy" width="1600" height="1000" />
-            </picture>
-            <img class="swap-anim" src="images/clawd-buddy/loop.gif" alt="" aria-hidden="true" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <p class="kicker">Desktop app</p>
-            <h3>Clawd Buddy</h3>
-            <p>A pixel desktop pet that wanders your screen, tells jokes, keeps reminders and chats with you through a tiny retro terminal powered by Claude.</p>
-            <div class="tags"><span>Electron</span><span>TypeScript</span><span>Claude</span></div>
-            <p class="fan-note">Unofficial fan project. Clawd is Anthropic's mascot; not affiliated with or endorsed by Anthropic.</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Project gallery: a row per project -->
-      <div class="gallery">
-        <figure>
-          <picture>
-            <source srcset="images/morphix/model.webp" type="image/webp" />
-            <img src="images/morphix/model.jpg" alt="Morphix showing the 3D model Claude designed for a twisted water bottle, ready to print" loading="lazy" width="960" height="600" />
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="images/morphix/pick-ai.webp" type="image/webp" />
-            <img src="images/morphix/pick-ai.jpg" alt="Morphix asking which AI should build a screw-cap water bottle: Meshy, Claude or an open-source design" loading="lazy" width="960" height="600" />
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="images/clawd-buddy/vr-living-room.webp" type="image/webp" />
-            <img src="images/clawd-buddy/vr-living-room.png" alt="Clawd in a 3D living room, offering to point out the lamp" loading="lazy" width="1600" height="1000" />
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="images/clawd-buddy/band.webp" type="image/webp" />
-            <img src="images/clawd-buddy/band.png" alt="A band of Clawds on keys, guitar, drums and bass playing Twinkle Twinkle" loading="lazy" width="1600" height="1000" />
-          </picture>
-        </figure>
-      </div>
-    </section>
-
-    <!-- AWARDS -->
-    <section id="awards" class="band">
-      <div class="container band-inner">
-        <div>
-          <p class="kicker">Awards</p>
-          <h2>First hackathon.<br />First place.</h2>
+            </div>
+            <div class="card-body">
+              <p class="kicker">Hackathon project</p>
+              <h3>Morphix</h3>
+              <p>An AI-powered 3D printing system that turns a description into a physical object. Built at the SharkByte hackathon, where it took 1st place.</p>
+              <div class="tags"><span>Gemini</span><span>Meshy</span><span>Claude</span><span>3D printing</span></div>
+            </div>
+          </article>
+          <article class="card panel">
+            <div class="card-img swap">
+              <picture>
+                <source srcset="images/clawd-buddy/desktop.webp" type="image/webp" />
+                <img src="images/clawd-buddy/desktop.png" alt="Clawd's terminal chat window next to Clawd typing a note" loading="lazy" width="1600" height="1000" />
+              </picture>
+              <img class="swap-anim" src="images/clawd-buddy/loop.gif" alt="" aria-hidden="true" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <p class="kicker">Desktop app</p>
+              <h3>Clawd Buddy</h3>
+              <p>A pixel desktop pet that wanders your screen, tells jokes, keeps reminders and chats with you through a tiny retro terminal powered by Claude.</p>
+              <div class="tags"><span>Electron</span><span>TypeScript</span><span>Claude</span></div>
+              <p class="fan-note">Unofficial fan project. Clawd is Anthropic's mascot; not affiliated with or endorsed by Anthropic.</p>
+            </div>
+          </article>
         </div>
-        <ul class="award-list">
-          <li><strong>SharkByte Hackathon</strong><span>Morphix, 1st place</span><em>Nov 2026</em></li>
-          <li><strong>Clawd Buddy</strong><span>Open-source release</span><em>2026</em></li>
-          <li class="next"><strong>Next: more building</strong><span>Stay tuned</span><em></em></li>
-        </ul>
-      </div>
-    </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section container split">
-      <div>
-        <p class="kicker">About</p>
-        <h2>I build to find out how things work.</h2>
-      </div>
-      <div>
-        <p class="about-text">Software, AI and hardware all get more interesting when they meet. I like picking a problem, getting a rough version running fast, then polishing it until people actually want to use it.</p>
-        <div class="chips"><span>📍 Florida</span><span>Student builder</span><span>Hackathon winner</span></div>
-        <a class="link-line" href="https://github.com/Mistyntoby" target="_blank" rel="noopener">See my code on GitHub</a>
-      </div>
-    </section>
-  </main>
+        <!-- Gallery: a row per project -->
+        <div class="gallery">
+          <figure class="panel">
+            <picture>
+              <source srcset="images/morphix/model.webp" type="image/webp" />
+              <img src="images/morphix/model.jpg" alt="Morphix showing the 3D model Claude designed for a twisted water bottle, ready to print" loading="lazy" width="960" height="600" />
+            </picture>
+            <figcaption class="label">Morphix · Model view</figcaption>
+          </figure>
+          <figure class="panel">
+            <picture>
+              <source srcset="images/morphix/pick-ai.webp" type="image/webp" />
+              <img src="images/morphix/pick-ai.jpg" alt="Morphix asking which AI should build a screw-cap water bottle: Meshy, Claude or an open-source design" loading="lazy" width="960" height="600" />
+            </picture>
+            <figcaption class="label">Morphix · Picking the AI</figcaption>
+          </figure>
+          <figure class="panel">
+            <picture>
+              <source srcset="images/clawd-buddy/vr-living-room.webp" type="image/webp" />
+              <img src="images/clawd-buddy/vr-living-room.png" alt="Clawd in a 3D living room, offering to point out the lamp" loading="lazy" width="1600" height="1000" />
+            </picture>
+            <figcaption class="label">Clawd Buddy · VR</figcaption>
+          </figure>
+          <figure class="panel">
+            <picture>
+              <source srcset="images/clawd-buddy/band.webp" type="image/webp" />
+              <img src="images/clawd-buddy/band.png" alt="A band of Clawds on keys, guitar, drums and bass playing Twinkle Twinkle" loading="lazy" width="1600" height="1000" />
+            </picture>
+            <figcaption class="label">Clawd Buddy · The band</figcaption>
+          </figure>
+        </div>
+      </section>
 
-  <footer id="contact" class="footer container">
-    <div class="footer-top">
-      <div>
-        <a href="#top" class="brand"><span class="badge">NF</span><span>Nicholas Fernandez</span></a>
-        <p class="muted">Building fun, useful technology across software, AI and hardware.</p>
-      </div>
-      <nav class="nav-links" aria-label="Footer">
-        <a href="#projects">Projects</a>
-        <a href="#awards">Awards</a>
-        <a href="#about">About</a>
-        <a href="https://github.com/Mistyntoby" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-    <p class="muted small">© <span id="year">2026</span> Nicholas Fernandez</p>
-  </footer>
+      <!-- AWARDS -->
+      <section id="awards" class="section container">
+        <header class="section-head">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <h2 class="track">Awards</h2>
+          <p class="sub">First hackathon. First place.</p>
+        </header>
+        <div class="record panel">
+          <ul class="award-list">
+            <li><strong>SharkByte Hackathon</strong><span>Morphix · 1st place</span><em>Nov 2026</em></li>
+            <li><strong>Clawd Buddy</strong><span>Open-source release</span><em>2026</em></li>
+            <li class="next"><strong>Next: more building</strong><span>Stay tuned</span><em>—</em></li>
+          </ul>
+        </div>
+      </section>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+      <!-- ABOUT -->
+      <section id="about" class="section container">
+        <header class="section-head">
+          <span class="ghost-num" aria-hidden="true">03</span>
+          <h2 class="track">About</h2>
+          <p class="sub">I build to find out how things work.</p>
+        </header>
+        <div class="about">
+          <p class="about-text">Software, AI and hardware all get more interesting when they meet. I like picking a problem, getting a rough version running fast, then polishing it until people actually want to use it.</p>
+          <div class="chips"><span>Florida</span><span>Student builder</span><span>Hackathon winner</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTACT -->
+    <footer id="contact" class="section container footer">
+      <div class="notice panel">
+        <h2 class="notice-title">Contact</h2>
+        <p>Want to build something, or just say hi?</p>
+        <p class="big">FIND ME ON GITHUB</p>
+        <a class="btn btn-wide" href="https://github.com/Mistyntoby" target="_blank" rel="noopener">Open GitHub</a>
+      </div>
+      <p class="fine">© <span id="year">2026</span> Nicholas Fernandez</p>
+    </footer>
+  </div>
+
+  <script src="world.js?v=5"></script>
+  <script src="site.js?v=5"></script>
 </body>
 </html>
