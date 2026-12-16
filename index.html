@@ -19,9 +19,9 @@
   <!-- Non-blocking: the page renders in the system font if Google Fonts is slow or unreachable. -->
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <link rel="stylesheet" href="intro.css?v=20" />
-  <link rel="stylesheet" href="motion.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="intro.css?v=21" />
+  <link rel="stylesheet" href="motion.css?v=21" />
   <script>
     /* Intro plays once per session (or with ?intro); a 3 s fallback keeps the page usable if intro.js fails. */
     (function () {
@@ -36,8 +36,8 @@
       } catch (e) {}
     })();
   </script>
-  <script src="intro.js?v=20" defer></script>
-  <script src="motion.js?v=20" defer></script>
+  <script src="intro.js?v=21" defer></script>
+  <script src="motion.js?v=21" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -120,7 +120,7 @@
           <p class="sub">Stuff I've shipped.</p>
         </header>
         <div class="grid">
-          <article class="card panel">
+          <article class="card panel" data-project="morphix">
             <div class="card-img viewer" data-label="Morphix">
               <figure class="slide on" data-cap="On the printer"><img src="images/morphix/screen.jpg" alt="Morphix touchscreen on the printer showing a 3D water bottle model designed by Claude, 64% prepared" loading="lazy" width="1600" height="1000" /></figure>
               <figure class="slide" data-cap="Model view"><picture><source srcset="images/morphix/model.webp" type="image/webp" /><img src="images/morphix/model.jpg" alt="Morphix showing the 3D model Claude designed for a twisted water bottle, ready to print" loading="lazy" width="1600" height="1000" /></picture></figure>
@@ -137,9 +137,10 @@
               <h3>Morphix</h3>
               <p>An AI-powered 3D printing system that turns a description into a physical object. Built at the SharkByte hackathon, where it took 1st place.</p>
               <div class="tags"><span>Gemini</span><span>Meshy</span><span>Claude</span><span>3D printing</span></div>
+              <button type="button" class="btn more" data-open="morphix">View details <span aria-hidden="true">›</span></button>
             </div>
           </article>
-          <article class="card panel">
+          <article class="card panel" data-project="clawd">
             <div class="card-img viewer" data-label="Clawd Buddy">
               <figure class="slide on" data-cap="Terminal chat"><picture><source srcset="images/clawd-buddy/desktop.webp" type="image/webp" /><img src="images/clawd-buddy/desktop.png" alt="Clawd's terminal chat window next to Clawd typing a note" loading="lazy" width="1600" height="1000" /></picture><img class="swap-anim" src="images/clawd-buddy/loop.gif" alt="" aria-hidden="true" loading="lazy" /></figure>
               <figure class="slide" data-cap="VR mode"><picture><source srcset="images/clawd-buddy/vr-living-room.webp" type="image/webp" /><img src="images/clawd-buddy/vr-living-room.png" alt="Clawd in a 3D living room, offering to point out the lamp" loading="lazy" width="1600" height="1000" /></picture></figure>
@@ -156,6 +157,7 @@
               <h3>Clawd Buddy</h3>
               <p>A pixel desktop pet that wanders your screen, tells jokes, keeps reminders and chats with you through a tiny retro terminal powered by Claude.</p>
               <div class="tags"><span>Electron</span><span>TypeScript</span><span>Claude</span></div>
+              <button type="button" class="btn more" data-open="clawd">View details <span aria-hidden="true">›</span></button>
               <p class="fan-note">Unofficial fan project. Clawd is Anthropic's mascot; not affiliated with or endorsed by Anthropic.</p>
             </div>
           </article>
@@ -251,7 +253,9 @@
     </footer>
   </div>
 
-  <script src="world.js?v=20"></script>
-  <script src="site.js?v=20"></script>
+  <dialog class="detail" aria-labelledby="detail-title"></dialog>
+
+  <script src="world.js?v=21"></script>
+  <script src="site.js?v=21"></script>
 </body>
 </html>
