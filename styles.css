@@ -179,11 +179,11 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 /* Awards */
 .record { padding: 10px 30px; }
 .award-list { list-style: none; }
-.award-list li { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 16px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--faint); font-size: 14px; }
+.award-list li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) 15em; gap: 16px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--faint); font-size: 14px; }
 .award-list li:last-child { border-bottom: 0; }
 .award-list strong { font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 13px; }
 .award-list span { color: var(--muted); }
-.award-list em { font-style: normal; color: var(--muted); font-size: 13px; }
+.award-list em { text-align: right; font-style: normal; color: var(--muted); font-size: 13px; }
 .award-list .next strong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 12px; background: var(--accent); }
 
 /* About */
@@ -258,6 +258,7 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
   .gallery figure { flex: 0 0 84%; scroll-snap-align: start; }
   [id] { scroll-margin-top: 120px; }
   .award-list li { grid-template-columns: 1fr; gap: 4px; }
+  .award-list em { text-align: left; }
   .sec-num { font-size: 68px; }
   .notice { padding: 40px 20px 28px; }
 }
