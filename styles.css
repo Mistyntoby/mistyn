@@ -188,7 +188,12 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 
 /* About */
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
-.about-text { font-size: 19px; color: #c9cfda; }
+.about-text { display: grid; gap: 16px; font-size: 19px; color: #c9cfda; }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.principle { padding: 22px 22px 20px; }
+.principle b { display: block; margin-bottom: 12px; font: italic 400 28px/1 var(--serif); color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7); }
+.principle h3 { margin-bottom: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.principle p { font-size: 15px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Contact: the "attention" panel */
@@ -196,7 +201,10 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .notice { max-width: 560px; margin: 110px auto 0; padding: 46px 40px 40px; text-align: center; }
 .notice-title { position: absolute; left: 0; right: 0; bottom: calc(100% + 22px); margin: 0; /* above the panel, like ATTENTION */ font-size: clamp(30px, 4.6vw, 50px); font-weight: 500; letter-spacing: var(--track); text-indent: var(--track); text-transform: uppercase; text-shadow: 0 2px 20px #000; }
 .notice p { font-weight: 600; font-size: 17px; }
-.notice .big { margin: 18px 0 30px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; }
+.notice .big { display: block; margin: 18px 0 30px; overflow-wrap: anywhere; font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; }
+.notice .mail { font-size: clamp(17px, 2.4vw, 26px); text-transform: none; text-decoration: underline 2px; text-underline-offset: 6px; }
+.notice .mail:hover, .notice .mail:focus-visible { color: var(--accent); }
+.notice .btn-wide + .btn-wide { margin-top: 14px; }
 .btn-wide { display: block; width: 84%; margin: 0 auto; padding: 18px 10px; font-size: clamp(15px, 1.8vw, 20px); text-indent: 0.3em; }
 .fine { margin-top: 48px; text-align: center; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #6b7385; }
 
@@ -236,6 +244,7 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
   .container { width: calc(100% - 36px); }
   .hero, .grid, .gallery, .about, .repos { grid-template-columns: 1fr; }
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .principles { grid-template-columns: 1fr; gap: 12px; }
   .stack-col { padding: 18px 16px 16px; }
   .thumbs { padding: 12px 20px 0; }
   .hero { padding: 56px 0 72px; gap: 40px; }

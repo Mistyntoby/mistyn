@@ -50,7 +50,7 @@
   window.NFScramble = scramble;
 
   // ---- Scroll reveals --------------------------------------------------------------------
-  const groups = ['.section-head', '.grid .card', '.gallery figure', '.repo', '.award-list li', '.about > *', '.stack-col', '.notice'];
+  const groups = ['.section-head', '.grid .card', '.gallery figure', '.repo', '.award-list li', '.about > *', '.principle', '.stack-col', '.notice'];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
