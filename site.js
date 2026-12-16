@@ -53,44 +53,56 @@
   const clock = document.querySelector('.clock');
   if (clock) { const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }; tick(); setInterval(tick, 1000); }
 
-  // Section jumps: a quick pixel wipe covers the screen, the page cuts to the section, and the
-  // pixels clear while its heading decodes. Plain smooth scroll under reduced motion.
+  // Section jumps: pixels sweep in the direction of travel and cover the screen, the page cuts
+  // to the section, then the pixels shrink away the same way while its heading decodes. Each
+  // cell grows from its centre with a bright leading edge on the way in, so the sweep reads as a scanline wave.
+  // Plain smooth scroll under reduced motion.
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let wiping = false;
-  const cells = (w, h) => {
-    const size = Math.max(16, Math.round(Math.min(w, h) / 22));
+  const DARK = ['#05070a', '#080b10', '#0b0e13', '#11151c'];
+  const ease = (p) => 1 - (1 - p) ** 3;
+  const cells = (w, h, down) => {
+    const size = Math.max(18, Math.round(Math.min(w, h) / 20));
     const cols = Math.ceil(w / size), rows = Math.ceil(h / size), list = [];
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) list.push([x, y, Math.random()]);
-    // Sweep diagonally with some noise, so it reads as a wave rather than static.
-    list.sort((a, b) => (a[0] + a[1] * 1.6 + a[2] * 9) - (b[0] + b[1] * 1.6 + b[2] * 9));
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const along = (down ? y : rows - 1 - y) / rows;                     // 0 at the leading edge
+      const wave = Math.sin((x / cols) * Math.PI * 2) * 0.05;             // gentle bow across the width
+      list.push({ x, y, key: Math.min(1, Math.max(0, along * 0.78 + wave + Math.random() * 0.2)), shade: DARK[(Math.random() * DARK.length) | 0], hot: Math.random() < 0.06 });
+    }
     return { size, list };
   };
-  const play = (cv, g, grid, fill, ms) => new Promise((done) => {
-    const t0 = performance.now(); let drawn = 0;
-    const PAL = ['#05070a', '#0b0e13', '#05070a', '#11151c', '#05070a', '#0b0e13', '#1a1f28', '#05070a', '#0b0e13', '#11151c', '#f4f6fb', '#05070a', '#0b0e13', '#05070a', '#11151c', '#f5c518'];
+  /** cover: cells grow in; otherwise they shrink away. Each cell animates over `cell` ms, staggered by its key. */
+  const play = (g, grid, cover, ms, dpr) => new Promise((done) => {
+    const cell = ms * 0.45, spread = ms - cell, t0 = performance.now(), { size, list } = grid;
     const step = (t) => {
-      const want = Math.min(grid.list.length, Math.ceil(((t - t0) / ms) * grid.list.length));
-      for (; drawn < want; drawn++) {
-        const [x, y] = grid.list[drawn];
-        if (fill) { g.fillStyle = PAL[(Math.random() * PAL.length) | 0]; g.fillRect(x * grid.size, y * grid.size, grid.size, grid.size); }
-        else g.clearRect(x * grid.size, y * grid.size, grid.size, grid.size);
+      const el = t - t0;
+      g.clearRect(0, 0, g.canvas.width, g.canvas.height);
+      for (const c of list) {
+        const p = Math.min(1, Math.max(0, (el - c.key * spread) / cell));
+        const k = cover ? ease(p) : 1 - ease(p);
+        if (k <= 0) continue;
+        const s = size * k, cx = (c.x + 0.5) * size, cy = (c.y + 0.5) * size;
+        g.fillStyle = cover && p > 0 && p < 0.4 ? (c.hot ? '#f5c518' : '#e9edf5') : c.shade;
+        g.fillRect((cx - s / 2) * dpr, (cy - s / 2) * dpr, Math.ceil(s * dpr), Math.ceil(s * dpr));
       }
-      if (drawn < grid.list.length) requestAnimationFrame(step); else done();
+      if (el < ms) requestAnimationFrame(step); else done();
     };
     requestAnimationFrame(step);
   });
   const jump = async (target, hash) => {
     if (wiping) return; wiping = true;
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
     const cv = document.createElement('canvas'); cv.className = 'wipe';
-    cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); document.body.appendChild(cv);
     const g = cv.getContext('2d');
-    await play(cv, g, cells(cv.width, cv.height), true, 260);
+    const down = hash === '#top' ? false : target.getBoundingClientRect().top > 0;
+    await play(g, cells(w, h, down), true, 340, dpr);
     g.fillStyle = '#05070a'; g.fillRect(0, 0, cv.width, cv.height);           // fully covered: cut
     if (hash === '#top') scrollTo({ top: 0, behavior: 'instant' }); else target.scrollIntoView({ behavior: 'instant' });
     history.pushState(null, '', hash);
-    const h = target.querySelector('.section-head h2, h1, .notice-title');
-    if (h && window.NFScramble && !h.matches('h1')) window.NFScramble(h);
-    await play(cv, g, cells(cv.width, cv.height), false, 380);
+    const head = target.querySelector('.section-head h2, h1, .notice-title');
+    if (head && window.NFScramble && !head.matches('h1')) window.NFScramble(head);
+    await play(g, cells(w, h, down), false, 460, dpr);
     cv.remove(); wiping = false;
   };
   document.addEventListener('click', (e) => {
