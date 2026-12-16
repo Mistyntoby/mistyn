@@ -16,9 +16,9 @@
   <!-- Non-blocking: the page renders in the system font if Google Fonts is slow or unreachable. -->
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="intro.css?v=12" />
-  <link rel="stylesheet" href="motion.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="intro.css?v=15" />
+  <link rel="stylesheet" href="motion.css?v=15" />
   <script>
     /* Intro plays once per session (or with ?intro); a 3 s fallback keeps the page usable if intro.js fails. */
     (function () {
@@ -33,8 +33,8 @@
       } catch (e) {}
     })();
   </script>
-  <script src="intro.js?v=12" defer></script>
-  <script src="motion.js?v=12" defer></script>
+  <script src="intro.js?v=15" defer></script>
+  <script src="motion.js?v=15" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -116,8 +116,16 @@
         </header>
         <div class="grid">
           <article class="card panel">
-            <div class="card-img">
-              <img src="images/morphix/screen.jpg" alt="Morphix touchscreen on the printer showing a 3D water bottle model designed by Claude, 64% prepared" loading="lazy" width="1600" height="1000" />
+            <div class="card-img viewer" data-label="Morphix">
+              <figure class="slide on" data-cap="On the printer"><img src="images/morphix/screen.jpg" alt="Morphix touchscreen on the printer showing a 3D water bottle model designed by Claude, 64% prepared" loading="lazy" width="1600" height="1000" /></figure>
+              <figure class="slide" data-cap="Model view"><picture><source srcset="images/morphix/model.webp" type="image/webp" /><img src="images/morphix/model.jpg" alt="Morphix showing the 3D model Claude designed for a twisted water bottle, ready to print" loading="lazy" width="1600" height="1000" /></picture></figure>
+              <figure class="slide" data-cap="Picking the AI"><picture><source srcset="images/morphix/pick-ai.webp" type="image/webp" /><img src="images/morphix/pick-ai.jpg" alt="Morphix asking which AI should build a screw-cap water bottle: Meshy, Claude or an open-source design" loading="lazy" width="1600" height="1000" /></picture></figure>
+              <span class="label slide-cap">On the printer</span>
+            </div>
+            <div class="thumbs" role="group" aria-label="Morphix screenshots">
+              <button type="button" aria-pressed="true" aria-label="Show On the printer"><img src="images/morphix/screen.jpg" alt="" loading="lazy" /></button>
+              <button type="button" aria-pressed="false" aria-label="Show Model view"><img src="images/morphix/model.webp" alt="" loading="lazy" /></button>
+              <button type="button" aria-pressed="false" aria-label="Show Picking the AI"><img src="images/morphix/pick-ai.webp" alt="" loading="lazy" /></button>
             </div>
             <div class="card-body">
               <p class="kicker">Hackathon project</p>
@@ -127,12 +135,16 @@
             </div>
           </article>
           <article class="card panel">
-            <div class="card-img swap">
-              <picture>
-                <source srcset="images/clawd-buddy/desktop.webp" type="image/webp" />
-                <img src="images/clawd-buddy/desktop.png" alt="Clawd's terminal chat window next to Clawd typing a note" loading="lazy" width="1600" height="1000" />
-              </picture>
-              <img class="swap-anim" src="images/clawd-buddy/loop.gif" alt="" aria-hidden="true" loading="lazy" />
+            <div class="card-img viewer" data-label="Clawd Buddy">
+              <figure class="slide on" data-cap="Terminal chat"><picture><source srcset="images/clawd-buddy/desktop.webp" type="image/webp" /><img src="images/clawd-buddy/desktop.png" alt="Clawd's terminal chat window next to Clawd typing a note" loading="lazy" width="1600" height="1000" /></picture><img class="swap-anim" src="images/clawd-buddy/loop.gif" alt="" aria-hidden="true" loading="lazy" /></figure>
+              <figure class="slide" data-cap="VR mode"><picture><source srcset="images/clawd-buddy/vr-living-room.webp" type="image/webp" /><img src="images/clawd-buddy/vr-living-room.png" alt="Clawd in a 3D living room, offering to point out the lamp" loading="lazy" width="1600" height="1000" /></picture></figure>
+              <figure class="slide" data-cap="The band"><picture><source srcset="images/clawd-buddy/band.webp" type="image/webp" /><img src="images/clawd-buddy/band.png" alt="A band of Clawds on keys, guitar, drums and bass playing Twinkle Twinkle" loading="lazy" width="1600" height="1000" /></picture></figure>
+              <span class="label slide-cap">Terminal chat</span>
+            </div>
+            <div class="thumbs" role="group" aria-label="Clawd Buddy screenshots">
+              <button type="button" aria-pressed="true" aria-label="Show Terminal chat"><img src="images/clawd-buddy/desktop.webp" alt="" loading="lazy" /></button>
+              <button type="button" aria-pressed="false" aria-label="Show VR mode"><img src="images/clawd-buddy/vr-living-room.webp" alt="" loading="lazy" /></button>
+              <button type="button" aria-pressed="false" aria-label="Show The band"><img src="images/clawd-buddy/band.webp" alt="" loading="lazy" /></button>
             </div>
             <div class="card-body">
               <p class="kicker">Desktop app</p>
@@ -144,36 +156,36 @@
           </article>
         </div>
 
-        <!-- Gallery: a row per project -->
-        <div class="gallery">
-          <figure class="panel">
-            <picture>
-              <source srcset="images/morphix/model.webp" type="image/webp" />
-              <img src="images/morphix/model.jpg" alt="Morphix showing the 3D model Claude designed for a twisted water bottle, ready to print" loading="lazy" width="960" height="600" />
-            </picture>
-            <figcaption class="label">Morphix · Model view</figcaption>
-          </figure>
-          <figure class="panel">
-            <picture>
-              <source srcset="images/morphix/pick-ai.webp" type="image/webp" />
-              <img src="images/morphix/pick-ai.jpg" alt="Morphix asking which AI should build a screw-cap water bottle: Meshy, Claude or an open-source design" loading="lazy" width="960" height="600" />
-            </picture>
-            <figcaption class="label">Morphix · Picking the AI</figcaption>
-          </figure>
-          <figure class="panel">
-            <picture>
-              <source srcset="images/clawd-buddy/vr-living-room.webp" type="image/webp" />
-              <img src="images/clawd-buddy/vr-living-room.png" alt="Clawd in a 3D living room, offering to point out the lamp" loading="lazy" width="1600" height="1000" />
-            </picture>
-            <figcaption class="label">Clawd Buddy · VR</figcaption>
-          </figure>
-          <figure class="panel">
-            <picture>
-              <source srcset="images/clawd-buddy/band.webp" type="image/webp" />
-              <img src="images/clawd-buddy/band.png" alt="A band of Clawds on keys, guitar, drums and bass playing Twinkle Twinkle" loading="lazy" width="1600" height="1000" />
-            </picture>
-            <figcaption class="label">Clawd Buddy · The band</figcaption>
-          </figure>
+
+        <!-- More from GitHub -->
+        <div class="repos-head" aria-hidden="true"><span>~/github/Mistyntoby</span><i></i><span>04 repos</span></div>
+        <div class="repos">
+          <a class="repo panel" href="https://github.com/Mistyntoby/NeighborCraft" target="_blank" rel="noopener">
+            <span class="repo-top"><span class="repo-name">NeighborCraft</span><span class="repo-go" aria-hidden="true">↗</span></span>
+            <span class="repo-desc">Passes Minecraft Java through into Hello Neighbor, bridging two game engines: a UE4SS C++ plugin on the Unreal side, a Fabric mod on the Java side and ReShade shaders in between.</span>
+            <span class="lang" aria-hidden="true"><i style="--w:51.1%;--c:#f34b7d" title="C++ 51.1%"></i><i style="--w:31.2%;--c:#b07219" title="Java 31.2%"></i><i style="--w:10.8%;--c:#3572A5" title="Python 10.8%"></i><i style="--w:5.0%;--c:#aace60" title="HLSL 5.0%"></i><i style="--w:1.9%;--c:#6b7385" title="Other 1.9%"></i></span>
+            <span class="lang-key"><span><b style="--c:#f34b7d"></b>C++</span><span><b style="--c:#b07219"></b>Java</span><span><b style="--c:#3572A5"></b>Python</span></span>
+            <span class="repo-note">Unofficial fan mod. Not affiliated with tinyBuild or Mojang.</span>
+          </a>
+          <a class="repo panel" href="https://github.com/Mistyntoby/MercyMode" target="_blank" rel="noopener">
+            <span class="repo-top"><span class="repo-name">MercyMode</span><span class="repo-go" aria-hidden="true">↗</span></span>
+            <span class="repo-desc">A tModLoader mod that turns Terraria boss fights into Deltarune-style turn-based battles, solo or as a party of three in multiplayer, with custom encounters for 18 bosses.</span>
+            <span class="lang" aria-hidden="true"><i style="--w:99.5%;--c:#178600" title="C# 99.5%"></i><i style="--w:0.5%;--c:#6b7385" title="Other 0.5%"></i></span>
+            <span class="lang-key"><span><b style="--c:#178600"></b>C#</span><span><b style="--c:#6b7385"></b>Other</span></span>
+            <span class="repo-note">Unofficial fan mod. Ships no Deltarune assets; not affiliated with Toby Fox.</span>
+          </a>
+          <a class="repo panel" href="https://github.com/Mistyntoby/clawd-buddy" target="_blank" rel="noopener">
+            <span class="repo-top"><span class="repo-name">clawd-buddy</span><span class="repo-go" aria-hidden="true">↗</span></span>
+            <span class="repo-desc">The Clawd Buddy desktop pet: an Electron app with sprite animation, desktop wandering, reminders and optional Claude conversations.</span>
+            <span class="lang" aria-hidden="true"><i style="--w:89.0%;--c:#3178c6" title="TypeScript 89.0%"></i><i style="--w:4.5%;--c:#663399" title="CSS 4.5%"></i><i style="--w:4.1%;--c:#f1e05a" title="JavaScript 4.1%"></i><i style="--w:2.4%;--c:#6b7385" title="Other 2.4%"></i></span>
+            <span class="lang-key"><span><b style="--c:#3178c6"></b>TypeScript</span><span><b style="--c:#663399"></b>CSS</span><span><b style="--c:#f1e05a"></b>JavaScript</span></span>
+          </a>
+          <a class="repo panel" href="https://github.com/Mistyntoby/mistyn" target="_blank" rel="noopener">
+            <span class="repo-top"><span class="repo-name">mistyn</span><span class="repo-go" aria-hidden="true">↗</span></span>
+            <span class="repo-desc">This site. Hand-written HTML, CSS and JavaScript with a canvas-drawn world, pixel transitions and no framework or build step.</span>
+            <span class="lang" aria-hidden="true"><i style="--w:52.7%;--c:#e34c26" title="HTML 52.7%"></i><i style="--w:47.3%;--c:#663399" title="CSS 47.3%"></i></span>
+            <span class="lang-key"><span><b style="--c:#e34c26"></b>HTML</span><span><b style="--c:#663399"></b>CSS</span></span>
+          </a>
         </div>
       </section>
 
@@ -206,6 +218,12 @@
           <p class="about-text">Software, AI and hardware all get more interesting when they meet. I like picking a problem, getting a rough version running fast, then polishing it until people actually want to use it.</p>
           <div class="chips"><span>Florida</span><span>Student builder</span><span>Hackathon winner</span></div>
         </div>
+        <div class="stack">
+          <div class="stack-col panel"><h3><b>01</b>Languages</h3><ul><li>TypeScript</li><li>C#</li><li>C++</li><li>Java</li><li>Python</li><li>Swift</li></ul></div>
+          <div class="stack-col panel"><h3><b>02</b>Graphics &amp; engines</h3><ul><li>GLSL / HLSL shaders</li><li>Unreal (UE4SS)</li><li>Minecraft Fabric</li><li>tModLoader</li><li>Canvas 2D</li></ul></div>
+          <div class="stack-col panel"><h3><b>03</b>AI</h3><ul><li>Claude</li><li>Gemini</li><li>Meshy</li><li>AI agents &amp; tools</li></ul></div>
+          <div class="stack-col panel"><h3><b>04</b>Apps &amp; hardware</h3><ul><li>Electron</li><li>WebXR / VR</li><li>3D printing</li><li>Git, GitHub, Vercel</li></ul></div>
+        </div>
       </section>
     </main>
 
@@ -221,7 +239,7 @@
     </footer>
   </div>
 
-  <script src="world.js?v=12"></script>
-  <script src="site.js?v=12"></script>
+  <script src="world.js?v=15"></script>
+  <script src="site.js?v=15"></script>
 </body>
 </html>

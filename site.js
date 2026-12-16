@@ -39,6 +39,16 @@
     pick();
   }
 
+  // Card image viewers: thumbnails switch the slide and its caption.
+  document.querySelectorAll('.card').forEach((card) => {
+    const slides = card.querySelectorAll('.slide'), thumbs = card.querySelectorAll('.thumbs button'), cap = card.querySelector('.slide-cap');
+    thumbs.forEach((b, i) => b.addEventListener('click', () => {
+      slides.forEach((sl, k) => sl.classList.toggle('on', k === i));
+      thumbs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+      if (cap) cap.textContent = slides[i].dataset.cap;
+    }));
+  });
+
   // Live clock in the screen's status line.
   const clock = document.querySelector('.clock');
   if (clock) { const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }; tick(); setInterval(tick, 1000); }
