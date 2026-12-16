@@ -16,9 +16,9 @@
   <!-- Non-blocking: the page renders in the system font if Google Fonts is slow or unreachable. -->
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=5" />
-  <link rel="stylesheet" href="intro.css?v=5" />
-  <link rel="stylesheet" href="motion.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="intro.css?v=12" />
+  <link rel="stylesheet" href="motion.css?v=12" />
   <script>
     /* Intro plays once per session (or with ?intro); a 3 s fallback keeps the page usable if intro.js fails. */
     (function () {
@@ -33,8 +33,8 @@
       } catch (e) {}
     })();
   </script>
-  <script src="intro.js?v=5" defer></script>
-  <script src="motion.js?v=5" defer></script>
+  <script src="intro.js?v=12" defer></script>
+  <script src="motion.js?v=12" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -53,6 +53,7 @@
   </nav>
 
   <div class="screen">
+    <div class="screen-chrome" aria-hidden="true"><span>NF-OS 2.6 · Visitor session</span><span class="clock">--:--:--</span></div>
     <header class="nav">
       <div class="container nav-inner">
         <a href="#top" class="brand"><span class="badge">NF</span><span class="brand-name">Nicholas Fernandez</span></a>
@@ -63,6 +64,15 @@
           <a href="#contact">Contact</a>
         </nav>
       </div>
+      <!-- Phones and small windows: the side rails become a HUD strip under the header -->
+      <nav class="hud" aria-label="Sections">
+        <a href="#top" data-sec="top"><b>00</b>Start</a>
+        <a href="#projects" data-sec="projects"><b>01</b>Projects</a>
+        <a href="#awards" data-sec="awards"><b>02</b>Awards</a>
+        <a href="#about" data-sec="about"><b>03</b>About</a>
+        <a href="#contact" data-sec="contact"><b>04</b>Contact</a>
+      </nav>
+      <div class="progress" aria-hidden="true"><i></i></div>
     </header>
 
     <main id="top">
@@ -90,13 +100,17 @@
 
       <!-- STRIP -->
       <section class="strip" aria-label="What I work on">
-        <span>AI tools</span><span>Desktop apps</span><span>Hardware</span><span>Hackathons</span>
+        <div class="strip-track">
+          <div class="strip-set"><span>AI tools</span><span>Desktop apps</span><span>Hardware</span><span>Hackathons</span><span>3D printing</span><span>Pixel art</span></div>
+          <div class="strip-set" aria-hidden="true"><span>AI tools</span><span>Desktop apps</span><span>Hardware</span><span>Hackathons</span><span>3D printing</span><span>Pixel art</span></div>
+        </div>
       </section>
 
       <!-- PROJECTS -->
       <section id="projects" class="section container">
         <header class="section-head">
-          <span class="ghost-num" aria-hidden="true">01</span>
+          <p class="sec-meta" aria-hidden="true"><span>SEC.01</span><i></i><span>PROJECTS / 04</span></p>
+          <span class="sec-num" aria-hidden="true">01</span>
           <h2 class="track">Projects</h2>
           <p class="sub">Stuff I've shipped.</p>
         </header>
@@ -166,7 +180,8 @@
       <!-- AWARDS -->
       <section id="awards" class="section container">
         <header class="section-head">
-          <span class="ghost-num" aria-hidden="true">02</span>
+          <p class="sec-meta" aria-hidden="true"><span>SEC.02</span><i></i><span>AWARDS / 04</span></p>
+          <span class="sec-num" aria-hidden="true">02</span>
           <h2 class="track">Awards</h2>
           <p class="sub">First hackathon. First place.</p>
         </header>
@@ -182,7 +197,8 @@
       <!-- ABOUT -->
       <section id="about" class="section container">
         <header class="section-head">
-          <span class="ghost-num" aria-hidden="true">03</span>
+          <p class="sec-meta" aria-hidden="true"><span>SEC.03</span><i></i><span>ABOUT / 04</span></p>
+          <span class="sec-num" aria-hidden="true">03</span>
           <h2 class="track">About</h2>
           <p class="sub">I build to find out how things work.</p>
         </header>
@@ -205,7 +221,7 @@
     </footer>
   </div>
 
-  <script src="world.js?v=5"></script>
-  <script src="site.js?v=5"></script>
+  <script src="world.js?v=12"></script>
+  <script src="site.js?v=12"></script>
 </body>
 </html>

@@ -32,10 +32,32 @@
       .observe(html, { attributes: true, attributeFilter: ['class'] });
   } else start();
 
+  // ---- Heading decode: letters flicker through glyphs and lock in left to right -------------
+  const GLYPHS = '#/<>[]=+*01░▒▓';
+  function scramble(el) {
+    const text = el.dataset.text || (el.dataset.text = el.textContent);
+    el.setAttribute('aria-label', text);
+    const t0 = performance.now(), dur = 520 + text.length * 25;
+    cancelAnimationFrame(el._scr);
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), fixed = Math.floor(k * text.length);
+      el.textContent = text.split('').map((c, i) => (i < fixed || c === ' ' ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
+      el.classList.toggle('scramble', k < 1);
+      if (k < 1) el._scr = requestAnimationFrame(step); else { el.textContent = text; el.removeAttribute('aria-label'); }
+    };
+    el._scr = requestAnimationFrame(step);
+  }
+  window.NFScramble = scramble;
+
   // ---- Scroll reveals --------------------------------------------------------------------
   const groups = ['.section-head', '.grid .card', '.gallery figure', '.award-list li', '.about > *', '.notice'];
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      const h = e.target.matches('.section-head') && e.target.querySelector('h2');
+      if (h) scramble(h);
+    });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
   groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, k) => {
     el.classList.add('reveal'); el.style.setProperty('--d', `${(k % 4) * 90}ms`); io.observe(el);

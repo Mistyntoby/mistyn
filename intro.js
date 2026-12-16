@@ -31,8 +31,6 @@
         <h2 class="intro-title">ATTENTION</h2>
         <div class="intro-box">
           <p>This portfolio runs on highly experimental, student-built software.</p>
-          <p class="rec">System recommendation:</p>
-          <p class="big">CURIOUS VISITORS ONLY</p>
           <span class="intro-info" aria-hidden="true">i</span>
           <button type="button" class="intro-confirm">CONFIRM</button>
         </div>
